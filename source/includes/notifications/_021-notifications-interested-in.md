@@ -17,16 +17,20 @@ The plugin is expected to return status `200` if it can understand the request.
 
 <p class='response-body-heading'>Response Body</p>
 
-The plugin is expected to return a JSON object with the key `notifications` that lists all notifications.
+Return a JSON object with a `notifications` array listing the events the plugin wants to receive.
 
-Currently supported notifications include:
+* [Stage Status Changed](#stage-status-changed) (`stage-status`)
+* [Agent Status Changed](#agent-status-changed) (`agent-status`)
+* [Job Status Changed](#job-status-changed) (`job-status`, proposed in 5.0)
 
-* `stage-status`. See [stage status changed](#stage-status-changed) for the information that the plugin receives on stage status change.
-
-> An example response body:
+> A plugin using version 5.0 can request all three notifications.
 
 ```json
 {
-  "notifications": ["stage-status"]
+  "notifications": ["stage-status", "agent-status", "job-status"]
 }
 ```
+
+A plugin that supports both 4.0 and 5.0 should include `job-status` only when GoCD negotiates
+version 5.0. Use `request.extensionVersion()` to check the negotiated version. A plugin that
+only needs job notifications can return `{"notifications":["job-status"]}` on 5.0.
