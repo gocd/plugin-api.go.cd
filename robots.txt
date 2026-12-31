@@ -6,7 +6,8 @@ Allow: /current
 Allow: /current/
 
 # Disallow versioned directories
-Disallow: /26.1.0
+Disallow: /26.2.0
+Disallow: /27.1.0
 Disallow: /26.3.0
 Disallow: /26.2.0
 Disallow: /26.1.0
@@ -87,3 +88,5 @@ Disallow: /16.6.0
 Disallow: /16.5.0
 Disallow: /16.4.0
 Disallow: /16.3.0
+
+Sitemap: https://docs.gocd.org/current/sitemap.xml
